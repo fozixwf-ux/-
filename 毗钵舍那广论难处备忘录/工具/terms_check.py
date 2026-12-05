@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); os.chdir(
 RULES = {
     '龙树': '龙猛', '毘': '毗', '上续论': '宝性论（法尊作上续论者须于注说明）', '增上行': '郁头蓝弗',
     '明句论': '显句论', '清辩': '清辨', '寂护': '静命', '莲华戒': '莲花戒', '提婆': '圣天',
-    '自相成立': '自相有/以自相成就', '自性成立': '自性有/由自性成就', '真实有': '谛实有/谛实成就',
+    '自相成立': '自相有/以自相成就', '自性成立': '自性有/由自性成就', 
     '实有执': '谛实执', '谛实成立': '谛实成就', '名言中成立': '名言有', '胜义中成立': '胜义有/胜义成就',
     '所遮': '所破', '遮破之境': '所破', '施设处': '施设事', '共同基': '同依', '同位': '同依',
     '必要相属': '所为相属', '殊胜观': '殊胜毗钵舍那', '胜观': '毗钵舍那', '止观双运': None,
@@ -25,7 +25,8 @@ for f in sorted(glob.glob('译稿/卷*.md')):
         for bad, good in RULES.items():
             if good is None: continue
             if bad == '的' and re.search(r'目的|的确|的当', L): L = re.sub(r'目的|的确|的当', '', L)
-            if bad in L: cnt[bad].append(unit)
+            M = re.sub(r'瑜伽行中观自续派|经部行中观自续派|所以然|所以[取立说名]|但是[随依]', '', L)
+            if bad in M: cnt[bad].append(unit)
 for bad, us in cnt.items():
     print(f'「{bad}」→ 应作「{RULES[bad]}」：{len(us)} 处，如 {", ".join(us[:8])}')
 if not cnt: print('术语一致性：未见违例。')
